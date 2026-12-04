@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Chart — The Kestrel Survey</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="space" width="1280" height="720"></canvas>
+
+  <header id="topbar">
+    <div id="brand">✦ ASTRAL CHART <span>The Kestrel Survey</span></div>
+    <div class="meter" id="fuel-meter">
+      <label>FUEL</label>
+      <div class="bar"><div id="fuel-bar"></div></div>
+      <span id="fuel-text">100 / 100</span>
+    </div>
+    <div class="meter" id="hull-meter">
+      <label>HULL</label>
+      <div class="bar"><div id="hull-bar"></div></div>
+      <span id="hull-text">100%</span>
+    </div>
+    <div class="stat"><label>CREDITS</label><span id="credits-text">50 cr</span></div>
+    <div class="stat"><label>SITES</label><span id="sites-text">0 / 6</span></div>
+    <div class="stat"><label>TIME</label><span id="time-text">T+00:00</span></div>
+    <button id="mute-button" type="button"><span id="mute-label">🔊 Sound on</span></button>
+  </header>
+
+  <aside id="side-panel">
+    <h2>DISCOVERY LOG</h2>
+    <div id="log-list"></div>
+    <h2>SECTOR MAP</h2>
+    <canvas id="minimap" width="260" height="176"></canvas>
+    <p id="scan-hint"></p>
+    <p class="panel-note">Click a planet, cache or the beacon to set a nav target. Fly close, brake, and press <b>E</b> to scan.</p>
+  </aside>
+
+  <div id="controls-hint">
+    <b>W</b> thrust · <b>A/D</b> turn · <b>S</b> brake · <b>E</b> scan / dock · <b>F</b> refuel · <b>P</b> pause
+  </div>
+
+  <div id="tooltip"></div>
+
+  <div class="overlay show" id="menu-overlay">
+    <div class="panel">
+      <h1>✦ ASTRAL CHART ✦</h1>
+      <p class="tagline">The Kestrel Survey — a solo chart run across an unmapped sector</p>
+      <p class="story">Six worlds and wonders wait out there, and your tanks only hold so much.
+        Scan every site, earn the bounty, watch your fuel — and bring the
+        <i>Kestrel</i> home to the beacon before the dark takes her.</p>
+      <ul class="rules">
+        <li>🚀 <b>Fly</b> with W / A / D — thrust and drift are real; plan each burn.</li>
+        <li>🔭 <b>Scan</b> a site with E when close and slow. Each discovery pays credits.</li>
+        <li>⛽ <b>Refuel</b> at a fuel cache (hold F) — it costs credits, so earn first.</li>
+        <li>☄️ <b>Dodge</b> the asteroid belts. A strike costs 14% hull.</li>
+        <li>🏠 <b>Win</b> by charting all 6 sites and docking at the Home Beacon.</li>
+        <li>💀 <b>Lose</b> if your hull breaks — or your tanks run dry.</li>
+      </ul>
+      <button id="launch-button" type="button">▶ LAUNCH THE KESTREL</button>
+      <button id="how-button" type="button" class="ghost">How to fly</button>
+      <div id="how-panel">
+        <p><b>W / ↑</b> main engine · <b>A D / ← →</b> turn · <b>S / ↓</b> retro brake ·
+        <b>E</b> scan / dock · <b>F</b> hold to refuel · <b>Click</b> a planet to set a nav target ·
+        <b>P</b> pause · <b>M</b> sound · <b>R</b> restart after the run ends.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="pause-overlay">
+    <div class="panel">
+      <h1>❚❚ PAUSED</h1>
+      <p class="story">The Kestrel holds position. Press <b>P</b> to keep flying.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="end-overlay">
+    <div class="panel">
+      <h1 id="end-title">★ SECTOR CHARTED ★</h1>
+      <p class="story" id="end-reason"></p>
+      <p id="end-stats"></p>
+      <button id="restart-button" type="button">↻ FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

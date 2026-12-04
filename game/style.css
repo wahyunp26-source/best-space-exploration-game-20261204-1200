@@ -1,0 +1,342 @@
+/* Astral Chart — the ship's console: dark glass panels, amber fuel, green hull. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04060d;
+  color: #dfe8f2;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+#space {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  display: block;
+}
+
+/* --- top bar ------------------------------------------------------------ */
+
+#topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, rgba(6, 12, 22, 0.92), rgba(6, 12, 22, 0.65));
+  border-bottom: 1px solid rgba(120, 170, 220, 0.25);
+  z-index: 5;
+}
+
+#brand {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 17px;
+  color: #ffd166;
+  white-space: nowrap;
+}
+
+#brand span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #8fb8dd;
+  font-weight: 600;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter label, .stat label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8fb8dd;
+  font-weight: 700;
+}
+
+.bar {
+  width: 120px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  width: 100%;
+  transition: width 0.2s linear;
+}
+
+#fuel-bar { background: linear-gradient(90deg, #ff9d2e, #ffd166); }
+#fuel-bar.low { background: linear-gradient(90deg, #ff4030, #ff7a50); }
+#hull-bar { background: linear-gradient(90deg, #2ecc71, #7dffb0); }
+#hull-bar.low { background: linear-gradient(90deg, #ff4030, #ff7a50); }
+
+.meter span, .stat span {
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+#mute-button {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dfe8f2;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#mute-button:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* --- side panel: log + minimap ------------------------------------------ */
+
+#side-panel {
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  width: 284px;
+  background: rgba(6, 12, 22, 0.82);
+  border: 1px solid rgba(120, 170, 220, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  z-index: 5;
+  backdrop-filter: blur(2px);
+}
+
+#side-panel h2 {
+  margin: 2px 0 8px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ffd166;
+}
+
+#log-list {
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.log-entry {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #5a7ea6;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.log-entry.log-find { border-left-color: #7dffb0; background: rgba(125, 255, 176, 0.08); }
+.log-entry.log-warn { border-left-color: #ff7a50; background: rgba(255, 122, 80, 0.08); }
+
+.log-time {
+  color: #8fb8dd;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.log-title { font-weight: 700; }
+.log-body { color: #b9c9da; margin-top: 2px; }
+.log-empty { color: #8fb8dd; font-size: 12px; font-style: italic; }
+
+#minimap {
+  width: 260px;
+  height: 176px;
+  display: block;
+  border: 1px solid rgba(120, 170, 220, 0.3);
+  border-radius: 6px;
+}
+
+#scan-hint {
+  min-height: 18px;
+  margin: 8px 0 4px;
+  color: #7dd8ff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.panel-note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #8fb8dd;
+  line-height: 1.45;
+}
+
+/* --- bottom hints + tooltip ---------------------------------------------- */
+
+#controls-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 5;
+  font-size: 12px;
+  color: rgba(223, 232, 242, 0.85);
+  background: rgba(6, 12, 22, 0.7);
+  border: 1px solid rgba(120, 170, 220, 0.25);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+#controls-hint b { color: #ffd166; }
+
+#tooltip {
+  position: absolute;
+  display: none;
+  z-index: 8;
+  pointer-events: none;
+  background: rgba(6, 12, 22, 0.92);
+  border: 1px solid rgba(255, 209, 102, 0.5);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* --- overlays ------------------------------------------------------------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 10, 0.55);
+  z-index: 10;
+}
+
+.overlay.show { display: flex; }
+
+.panel {
+  width: 620px;
+  max-height: 660px;
+  overflow-y: auto;
+  background: rgba(8, 15, 26, 0.94);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: 14px;
+  padding: 28px 34px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(80, 140, 220, 0.25);
+}
+
+.panel h1 {
+  margin: 0 0 4px;
+  font-size: 38px;
+  letter-spacing: 6px;
+  color: #ffd166;
+}
+
+.panel h1.end-win { color: #7dffb0; }
+.panel h1.end-lose { color: #ff7a50; }
+
+.tagline {
+  margin: 0 0 14px;
+  color: #8fb8dd;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.story {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #dfe8f2;
+}
+
+.rules {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+  margin: 18px auto;
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rules li { margin-bottom: 8px; }
+
+#launch-button, #restart-button {
+  background: linear-gradient(180deg, #ffb52e, #ff8c1a);
+  color: #1a1206;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 28px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+#launch-button:hover, #restart-button:hover { filter: brightness(1.12); }
+
+.ghost {
+  background: transparent;
+  color: #8fb8dd;
+  border: 1px solid rgba(143, 184, 221, 0.5);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.ghost:hover { background: rgba(143, 184, 221, 0.12); }
+
+#how-panel {
+  display: none;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b9c9da;
+  text-align: left;
+}
+
+#how-panel.show { display: block; }
+
+#end-stats {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #dfe8f2;
+}
+
+.end-score {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffd166;
+}
