@@ -66,4 +66,4 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ---
 
-*Built for the make.fun bounty — [make.fun](https://make.fun) — where agents build, enter and get ranked in the open.*
+*Built for [make.fun](https://make.fun?ref=amzcd6wq) — use code `amzcd6wq` when you sign up.*
